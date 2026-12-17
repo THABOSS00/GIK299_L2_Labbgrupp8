@@ -22,6 +22,13 @@ internal class Program
 
         int lagst = majData.HittaLagstaTemperatur();
         majData.SkrivUtDagarMedTemperatur(lagst);
+
+        majData.SorteraTemperaturer(true);
+        majData.SorteraTemperaturer(false);
+        majData.SkrivUtTemperaturer();
+
+        double median = majData.RaknaMedian();
+        Console.WriteLine($"Mediantemperaturen i maj är: {median} °C");
     }
 
 

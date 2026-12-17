@@ -66,7 +66,54 @@ namespace GIK299_L2_Labbgrupp8
             }
             return lagst;
         }
+        public void SorteraTemperaturer(bool stigande)
+        {
+            int[] temperaturerKopia = new int[temperaturer.Length];
+            Array.Copy(temperaturer, temperaturerKopia, temperaturer.Length);
+            int[] dagar = new int[temperaturer.Length];
 
+            for (int i = 0; i < dagar.Length; i++)
+            {
+                dagar[i] = i + 1;
+            }
+
+            Array.Sort(temperaturerKopia, dagar);
+
+            if (stigande)
+            {
+                // Stigande: från lägsta till högsta, alltså framifrån
+                for (int i = 0; i < temperaturerKopia.Length; i++)
+                {
+                    Console.WriteLine($"{dagar[i]} maj: {temperaturerKopia[i]} °C");
+                }
+            }
+            else
+            {
+                // Fallande: från högsta till lägsta, alltså bakifrån
+                for (int i = temperaturerKopia.Length - 1; i >= 0; i--)
+                {
+                    Console.WriteLine($"{dagar[i]} maj: {temperaturerKopia[i]} °C");
+                }
+            }
+
+        }
+        public double RaknaMedian()
+        {
+            int[] sorterade = new int[temperaturer.Length];
+            Array.Copy(temperaturer, sorterade, temperaturer.Length);
+            Array.Sort(sorterade);
+
+            int mitten = sorterade.Length / 2;
+
+            if (mitten + mitten == sorterade.Length)
+            {
+                return (double)(sorterade[mitten - 1] + sorterade[mitten]) / 2;
+            }
+            else
+            {
+                return sorterade[mitten];
+            }
+        }
 
 
 
