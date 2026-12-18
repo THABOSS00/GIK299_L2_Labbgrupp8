@@ -1,0 +1,9 @@
+
+En array har en fast storlek. Vad händer om Disa plötsligt vill analysera flera månader, eller lägga till dagar i efterhand? Vilka begränsningar stöter ni på med en datastruktur av fast storlek?
+
+
+Ifall Disa vill ha flera dagar så skulle det vara lite svårt, för att man inte kan ändra på en array efter den har skapats exakt som vi gick igenom i föreläsning 3. Det man måste göra är att skapa en ny större array och kopiera över alla gamla värden. Ifall Disa väljer att ha flera månader, eftersom några månader är längre än de andra skulle vi behöva skapa nya array för varje månad. Vi skulle dock behöva antingen göra en ny metod till varje månad vilket är stort jobb. Det vi skulle kunna göra är att skapa ett objekt för varje månad hon vill lägga till och på de sättet räkna medelvärdet, medianen osv. Problemet med en datastruktur med fast storlek är att vi inte kan gå in i det och ändra från 30 till 31. 
+
+
+
+
